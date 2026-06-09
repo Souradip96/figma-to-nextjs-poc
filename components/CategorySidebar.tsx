@@ -1,21 +1,28 @@
 "use client";
 import React from "react";
 
-export default function CategorySidebar() {
-  const categories = [
-    "Laptops",
-    "PC & Computers",
-    "Cell Phones",
-    "Tablets",
-    "Gaming & VR",
-    "Networking",
-    "Cameras",
-    "Sounds",
-    "Office",
-    "Storage, USB",
-    "Accessories",
-    "Clearance",
-  ];
+const FALLBACK = [
+  "Laptops",
+  "PC & Computers",
+  "Cell Phones",
+  "Tablets",
+  "Gaming & VR",
+  "Networking",
+  "Cameras",
+  "Sounds",
+  "Office",
+  "Storage, USB",
+  "Accessories",
+  "Clearance",
+];
+
+export default function CategorySidebar({
+  categories: categoriesProp,
+}: {
+  categories?: string[];
+}) {
+  const categories =
+    categoriesProp && categoriesProp.length ? categoriesProp : FALLBACK;
 
   return (
     <aside className="flex flex-col grow items-start px-14 py-7 w-full text-sm font-semibold text-black bg-white rounded-xl max-md:px-5 max-md:mt-4">

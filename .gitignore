@@ -26,6 +26,9 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# secrets — contains live API bearer tokens, never commit
+mcp.json
+
 # vercel
 .vercel
 

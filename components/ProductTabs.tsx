@@ -1,23 +1,110 @@
 "use client";
 import React, { useState } from "react";
+import { formatPrice } from "@/lib/format";
 
-export default function ProductTabs() {
-  const [activeTab, setActiveTab] = useState("Best seller");
-  const tabs = ["Best seller", "New in", "popular"];
+interface P {
+  id?: string;
+  name: string;
+  image: string;
+  category: string;
+  price: number;
+  currency: string;
+  compareAtPrice?: number | null;
+  discountPct?: number | null;
+  inStock?: boolean;
+}
+
+interface Tab {
+  label: string;
+  products: P[];
+}
+
+const FALLBACK_TABS: Tab[] = [
+  {
+    label: "Best seller",
+    products: [
+      {
+        name: "BOSO 2 Wireless On Ear Headphone",
+        category: "Headphone",
+        image:
+          "https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/be40df1a65f8e17ae37363e74431fdbd7a977583?placeholderIfAbsent=true",
+        price: 359,
+        currency: "$",
+      },
+      {
+        name: "Opplo Watch Series 8 GPS + Cellular Stainless Steel Case",
+        category: "Watch",
+        image:
+          "https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/789e5b770f8cd34bff07b9148a495f9c287c24d1?placeholderIfAbsent=true",
+        price: 979,
+        currency: "$",
+      },
+    ],
+  },
+];
+
+function ProductCard({ product }: { product: P }) {
+  return (
+    <a
+      href="#"
+      className="group flex flex-col overflow-hidden bg-white rounded-xl border transition-shadow border-zinc-100 hover:shadow-lg"
+    >
+      <div className="overflow-hidden relative bg-zinc-50 aspect-square">
+        {product.discountPct ? (
+          <span className="absolute top-2.5 left-2.5 z-10 px-2 py-1 text-xs font-bold text-white bg-red-600 rounded-md">
+            -{product.discountPct}%
+          </span>
+        ) : null}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          className="object-cover absolute inset-0 transition-transform duration-300 size-full group-hover:scale-105"
+        />
+      </div>
+      <div className="flex flex-col flex-1 gap-2 p-4">
+        <span className="text-xs font-semibold tracking-wide text-green-600 uppercase">
+          {product.category}
+        </span>
+        <h3 className="text-sm font-medium leading-5 text-black line-clamp-2 min-h-[40px]">
+          {product.name}
+        </h3>
+        <div className="flex gap-2 items-baseline mt-auto">
+          <span className="text-lg font-bold text-black">
+            {formatPrice(product.currency, product.price)}
+          </span>
+          {product.compareAtPrice ? (
+            <span className="text-sm line-through text-stone-400">
+              {formatPrice(product.currency, product.compareAtPrice)}
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </a>
+  );
+}
+
+export default function ProductTabs({ tabs }: { tabs?: Tab[] }) {
+  const data = tabs && tabs.length ? tabs : FALLBACK_TABS;
+  const [active, setActive] = useState(0);
+  const products = data[Math.min(active, data.length - 1)]?.products ?? [];
 
   return (
-    <section className="px-9 pt-9 pb-16 mt-4 w-full bg-white rounded-xl max-md:px-5 max-md:max-w-full">
-      <div className="flex flex-wrap gap-5 justify-between w-full max-md:mr-1.5 max-md:max-w-full">
-        <div className="flex gap-10 self-start text-lg text-center text-black uppercase">
-          {tabs.map((tab) => (
+    <section className="px-9 pt-9 pb-12 mt-4 w-full bg-white rounded-xl max-md:px-5 max-md:max-w-full">
+      <div className="flex flex-wrap gap-5 justify-between items-center w-full max-md:mr-1.5 max-md:max-w-full">
+        <div className="flex flex-wrap gap-x-10 gap-y-2 self-start text-lg text-center text-black uppercase">
+          {data.map((tab, index) => (
             <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`basis-auto ${
-                activeTab === tab ? "font-semibold" : ""
+              key={tab.label}
+              onClick={() => setActive(index)}
+              className={`pb-1 border-b-2 transition-colors ${
+                active === index
+                  ? "font-semibold border-green-600 text-black"
+                  : "border-transparent text-stone-500 hover:text-black"
               }`}
             >
-              {tab}
+              {tab.label}
             </button>
           ))}
         </div>
@@ -26,122 +113,10 @@ export default function ProductTabs() {
         </a>
       </div>
 
-      <div className="mt-8 w-full max-md:max-w-full">
-        <div className="flex gap-5 max-md:flex-col">
-          <div className="w-[22%] max-md:ml-0 max-md:w-full">
-            <div className="self-stretch my-auto w-full max-md:mt-10">
-              <div className="flex gap-5 justify-between">
-                <button className="flex flex-col justify-center px-4 py-7 my-auto text-xs leading-3 text-black whitespace-nowrap rounded-md bg-slate-100">
-                  prev
-                </button>
-                <div className="flex flex-col">
-                  <div className="flex flex-col justify-center py-px border-b border-neutral-400 border-opacity-10">
-                    <img
-                      src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/be40df1a65f8e17ae37363e74431fdbd7a977583?placeholderIfAbsent=true"
-                      alt="BOSO 2 Wireless On Ear Headphone"
-                      className="object-contain z-10 -mt-2.5 w-48 aspect-[0.92]"
-                    />
-                  </div>
-                  <span className="self-center mt-5 text-sm text-stone-500">
-                    (152)
-                  </span>
-                  <h3 className="mt-3.5 text-sm font-bold leading-4 text-black">
-                    BOSO 2 Wireless On Ear
-                    <br />
-                    Headphone
-                  </h3>
-                  <span className="self-start mt-5 text-lg font-semibold leading-tight text-black">
-                    $359.00
-                  </span>
-                </div>
-              </div>
-              <div className="flex flex-col items-start pr-3.5 pl-14 mt-6 w-full max-md:pl-5">
-                <div className="flex gap-2.5 text-xs">
-                  <div className="flex flex-col">
-                    <div className="flex shrink-0 bg-green-600 rounded-md h-[21px]"></div>
-                    <div className="flex gap-1 self-start mt-3.5">
-                      <span className="font-black leading-none text-green-600">
-                        ✓
-                      </span>
-                      <span className="leading-relaxed text-black">
-                        In stock
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 self-start bg-red-600 rounded-md h-[21px] w-[72px]"></div>
-                </div>
-                <div className="flex gap-1 mt-3">
-                  <img
-                    src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/8c84f8ffa13c09e6d3a56c9d0ef91b29cb0d6b22?placeholderIfAbsent=true"
-                    alt="Color option"
-                    className="object-contain shrink-0 w-10 rounded-md aspect-square"
-                  />
-                  <img
-                    src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/efe40461ea6b8fe034812bb28b62c375e8d2cc72?placeholderIfAbsent=true"
-                    alt="Color option"
-                    className="object-contain shrink-0 w-10 rounded-md aspect-square"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="ml-5 w-[38%] max-md:ml-0 max-md:w-full">
-            <div className="grow max-md:mt-4 max-md:max-w-full">
-              <div className="flex gap-5 max-md:flex-col">
-                <div className="w-6/12 max-md:ml-0 max-md:w-full">
-                  <img
-                    src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/21a7ebd16489137eed3736425ec0859d694eb1e3?placeholderIfAbsent=true"
-                    alt="Product showcase"
-                    className="object-contain w-full rounded-xl aspect-[0.47]"
-                  />
-                </div>
-                <div className="ml-5 w-6/12 max-md:ml-0 max-md:w-full">
-                  <img
-                    src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/dc350c8da1fe2b863590126427a11de331fbf2b5?placeholderIfAbsent=true"
-                    alt="Product showcase"
-                    className="object-contain grow w-full rounded-xl aspect-[0.46]"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="ml-5 w-[41%] max-md:ml-0 max-md:w-full">
-            <div className="flex flex-wrap gap-3 max-md:mt-4 max-md:max-w-full">
-              <div className="flex flex-col items-start self-start mt-7">
-                <div className="flex flex-col justify-center self-stretch py-px border-b border-neutral-400 border-opacity-10 max-md:mr-1">
-                  <img
-                    src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/789e5b770f8cd34bff07b9148a495f9c287c24d1?placeholderIfAbsent=true"
-                    alt="Opplo Watch Series 8"
-                    className="object-contain z-10 -mt-2.5 w-48 aspect-[0.92]"
-                  />
-                </div>
-                <h3 className="self-stretch mt-6 text-sm font-bold leading-4 text-black">
-                  Opplo Watch Series 8 GPS +<br />
-                  Cellular Stainless Steel Case
-                  <br />
-                  with Milanese Loop
-                </h3>
-                <span className="mt-5 text-lg font-semibold leading-tight text-black">
-                  $979.00 - $1,259.00
-                </span>
-                <div className="flex shrink-0 mt-6 w-24 rounded-md bg-neutral-800 h-[21px]"></div>
-                <span className="mt-3.5 text-xs leading-relaxed text-black uppercase">
-                  PRE - ORDER
-                </span>
-              </div>
-              <img
-                src="https://api.builder.io/api/v1/image/assets/49214ac740204691801521086849c855/1a29c7224886f08341ee623411a07e7f9d2df26f?placeholderIfAbsent=true"
-                alt="Product showcase"
-                className="object-contain w-full rounded-xl aspect-[0.49]"
-              />
-              <button className="flex flex-col justify-center items-start px-5 py-7 my-auto text-xs leading-3 text-black whitespace-nowrap rounded-md bg-slate-100">
-                next
-              </button>
-            </div>
-          </div>
-        </div>
+      <div className="grid grid-cols-5 gap-5 mt-8 w-full max-lg:grid-cols-3 max-sm:grid-cols-2">
+        {products.map((product, index) => (
+          <ProductCard key={product.id ?? index} product={product} />
+        ))}
       </div>
     </section>
   );

@@ -30,12 +30,14 @@ export default function CategoryGrid({
       </div>
 
       <div className="flex overflow-hidden relative flex-col items-start px-8 pt-9 pb-24 mt-9 text-sm font-bold leading-6 text-white whitespace-nowrap aspect-[1.937] max-md:px-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={heroImage}
           alt={heroTitle}
           className="object-cover absolute inset-0 size-full"
         />
-        <h3 className="relative">{heroTitle}</h3>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-black/15" />
+        <h3 className="relative line-clamp-2">{heroTitle}</h3>
       </div>
 
       <div className="flex flex-col items-start pt-8 pr-12 pb-1.5 mt-8 w-full text-center border-t border-neutral-400 border-opacity-30 max-md:pr-5">
@@ -45,10 +47,11 @@ export default function CategoryGrid({
               key={index}
               className="flex flex-col items-center max-w-full w-[120px]"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={category.image}
                 alt={category.name}
-                className="object-contain self-stretch w-full aspect-square rounded-[60px]"
+                className="object-cover self-stretch w-full bg-zinc-50 aspect-square rounded-[60px]"
               />
               <h4 className="mt-4 text-sm font-bold leading-relaxed text-black">
                 {category.name}

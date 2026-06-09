@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="mt-14 max-md:mt-10">
       <h2 className="self-start text-lg font-bold leading-tight text-black">
-        Swoo – #1 Online Marketplace for technology
+        Advikosh – Designer Jewellery, Crafted to Define Your Elegance
       </h2>
       <p className="self-start mt-12 text-sm leading-6 text-stone-500 max-md:mt-10 max-md:max-w-full">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla vitae

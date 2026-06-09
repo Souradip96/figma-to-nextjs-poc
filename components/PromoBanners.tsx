@@ -18,7 +18,7 @@ export default function PromoBanners() {
             <p className="relative mt-6 mr-8 text-sm leading-5 text-white max-md:mr-2.5">
               Earn 10% Cash back on
               <br />
-              Swootech. <span className="underline">Learn How</span>
+              Advikosh. <span className="underline">Learn How</span>
             </p>
           </div>
         </div>
